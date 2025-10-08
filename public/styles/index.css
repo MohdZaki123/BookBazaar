@@ -1,0 +1,178 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #19161c;
+    height: 100vh;
+    
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    font-family: Arial, Helvetica, sans-serif;
+    flex-direction: column;
+    align-content: center;
+}
+
+
+/* .par-div {
+    margin-bottom: 3em;
+    position: absolute;
+    display: flex;
+
+    width: 75%;
+    height: 10vh;
+
+    border-radius: 2em;
+    align-items: center;
+    justify-content: space-evenly;
+    margin-top: 2em;
+    top: 0;
+    left: 12.5%;
+    gap: 1rem;
+    background: rgba(200, 200, 200, 0.3);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+} */
+
+.par-div {
+    /* --- Positioning and Behavior --- */
+    position: sticky;           /* Makes the navbar stick to the top */
+    top: 0;                  /* The space from the top of the screen when sticky */
+    z-index: 1000;              /* Ensures it stays on top of other content */
+
+    /* --- Sizing and Centering --- */
+    display: flex;
+    width: 80vw;                 /* Adjust width as needed */
+    max-width: 900px;           /* Prevents it from getting too wide on large screens */
+    margin: 20px auto;          /* Top/bottom margin is 20px, left/right is auto (centers it) */
+    height: 10vh;               /* A fixed height for consistency */
+    
+    /* --- Frosted Glass Appearance --- */
+    background: rgba(40, 40, 40, 0.4);      /* Dark, semi-transparent background */
+    backdrop-filter: blur(12px);            /* The magic blur effect! */
+    -webkit-backdrop-filter: blur(12px);    /* For Safari browser support */
+    border-radius: 50px;                    /* Creates the fully rounded "pill" shape */
+    border: 1px solid rgba(255, 255, 255, 0.1); /* Subtle light border */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);  /* Soft shadow for depth */
+
+    /* --- Internal Layout --- */
+    align-items: center;        /* Vertically centers the items inside */
+    justify-content: space-between; /* Puts space between the link and the search bar */
+    padding: 0 15px 0 30px;     /* Internal spacing (top, right, bottom, left) */
+    box-sizing: border-box;     /* Ensures padding doesn't affect the total width */
+}
+
+
+
+
+p,
+h1 {
+    color: white;
+}
+
+.div1 a {
+    text-decoration: none;
+    color: white;
+    font-size: larger;
+    font-weight: bolder;
+
+}
+ 
+
+input {
+    outline: none;
+    border: none;
+    border-radius: 2px;
+    width: 30em;
+    height: 2em;
+    background-color: greenyellow;
+    border-radius: 4px;
+    padding: 0.5em 1.5em;
+    cursor: pointer;
+
+    border: none;
+}
+
+.book-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1em;
+  justify-content: center; /* centers books horizontally */
+  align-items: flex-start;  /* aligns book tops */
+  margin: 2em auto;
+  max-width: 90vw;
+}
+
+/* Make books responsive */
+.book-container div {
+  width: 150px;
+}
+
+/* Adjust grid for smaller screens */
+@media (max-width: 768px) {
+  .book-container {
+    justify-content: center;
+    gap: 0.8em;
+  }
+  .book-container div {
+    width: 45%;
+  }
+}
+
+@media (max-width: 480px) {
+  .book-container div {
+    width: 80%;
+  }
+}
+
+
+
+/* For tablets */
+@media (max-width: 768px) {
+  .par-div {
+    flex-direction: column;
+    width: 90vw;
+    height: auto;
+    gap: 1em;
+    padding: 1em;
+  }
+
+  .div1 a {
+    font-size: 1rem;
+    text-align: center;
+  }
+
+  .div2 form input[type="search"] {
+    width: 80%;
+    font-size: 1rem;
+  }
+}
+
+/* For mobile phones */
+@media (max-width: 480px) {
+  .par-box {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+
+  .par-div {
+    flex-direction: column;
+    align-items: center;
+    width: 95vw;
+    padding: 1em;
+    gap: 0.8em;
+    border-radius: 30px;
+  }
+
+  .div1 a {
+    font-size: 0.9rem;
+    text-align: center;
+  }
+
+  .div2 form input[type="search"] {
+    width: 100%;
+    height: 2.2em;
+    padding: 0.5em 1em;
+    font-size: 0.9rem;
+  }
+}

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Manager</title>
+    <link rel="stylesheet" type="text/css" href="styles/index.css">
+
+</head>
+
+<body>
+    <div class="par-box">
+
+        <!-- <div class="box">
+            <form name="search" action="/" method="post">
+                <input type="text" class="input" name="txt">
+            </form>
+            <i class="fas fa-search"></i>
+        </div> -->
+
+        <div class="par-div">
+            <div class="div1">
+                <!-- <form action="/view" method="get">
+                <input type="button" value="view my Books" name="" id="">
+            </form> -->
+                <a href="/view">View My Books</a>
+            </div>
+            <div class="div2">
+                <form action="/" method="post">
+                    <input type="search" name="txt" placeholder="Search Books">
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+    <img src="<%=cover%>" alt="<%=title%>">
+
+    <h1>
+        <%= title%>
+    </h1>
+
+    <form action="/add" method="post">
+        <input type="hidden" name="title" value="<%=title%>">
+        <input type="hidden" name="author" value="<%=author%>">
+        <input type="hidden" name="cover" value="<%=cover%>">
+        <input type="hidden" name="description" value="<%=description%>">
+        <input class="addBtn" type="submit" value="Add">
+    </form>
+    <div style="width: 50%; ">
+        <h1  style="text-align: center;">description</h1>
+        <p style="font-size: larger;" >
+            <%= description %>
+        </p>
+    </div>
+
+
+
+</body>
+
+</html>
+
+
+
+

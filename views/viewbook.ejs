@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="styles/viewfile.css">
+    <title>Book Manager</title>
+</head>
+
+<body>
+    <div class="par-div">
+        <div class="div1">
+            <!-- <form action="/view" method="get">
+                <input type="button" value="view my Books" name="" id="">
+            </form> -->
+            <a href="/view">View My Books</a>
+        </div>
+        <div class="div2">
+            <form action="/" method="post">
+                <input type="search" name="txt" placeholder="Search Books">
+            </form>
+        </div>
+    </div>
+    <h1 style="text-align: center;">My Books</h1>
+    <div class="book-container">
+        <% bookItems.forEach((book)=>{ %>
+            <div style="display: flex; flex-direction: column; width: 150px;">
+                <img src="<%= book.thumbnail %>" alt="<%= book.title %>">
+                <div style="display: flex; gap: 2px; flex-direction: column;">
+
+                    <h3>
+                        <%= book.title %>
+                    </h3>
+                    <form action="/delete" method="post">
+                        <input type="hidden" name="id" value="<%=book.id%>">
+                        <input type="submit" value="Delete"
+                            style="width: 30%; background-color: red; padding: 2px 4px; border: none;">
+                    </form>
+                </div>
+            </div>
+
+            <% }) %>
+    </div>
+</body>
+
+</html>
